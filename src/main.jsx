@@ -1,0 +1,34 @@
+import React, {useEffect, useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {ArrowRight, Check, Menu, X} from 'lucide-react';
+import './styles.css';
+
+const nav=['Product','Solutions','Why Ideneumo','Resources','Contact'];
+const capabilities=[
+  {type:'shield',title:'Secure Journeys',copy:'Protect every login and sign-up with adaptive authentication, MFA and step-up controls.'},
+  {type:'target',title:'Risk Intelligence',copy:'Real-time signals and behavioural analysis detect and block threats automatically.'},
+  {type:'sliders',title:'Friction Control',copy:'Fine-tune security and UX with dynamic policies that adapt to context and risk.'},
+  {type:'identity',title:'Trust & Assurance',copy:'Build customer confidence with transparency, reliability and privacy by design.'}
+];
+
+function Brand({inverse=false}){return <a href="#top" className={'brand '+(inverse?'inverse':'')} aria-label="Ideneumo home"><span className="brand-mark"><span/></span><strong>Ideneumo</strong></a>}
+function Button({children,kind='primary',href='#contact'}){return <a className={'button '+kind} href={href}>{children}<ArrowRight size={16}/></a>}
+function MotifIcon({type}){return <div className={'motif-icon '+type} aria-hidden="true"><span/><span/><span/><span/></div>}
+
+function Header(){const [open,setOpen]=useState(false);useEffect(()=>{document.body.classList.toggle('menu-open',open);return()=>document.body.classList.remove('menu-open')},[open]);return <header className="site-header"><div className="nav-shell"><Brand/><nav aria-label="Main navigation">{nav.map(n=><a key={n} href={'#'+n.toLowerCase().replaceAll(' ','-')}>{n}</a>)}</nav><Button href="#contact">Book a Demo</Button><button className="menu-button" onClick={()=>setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">{open?<X/>:<Menu/>}</button></div>{open&&<div className="mobile-nav">{nav.map(n=><a onClick={()=>setOpen(false)} key={n} href={'#'+n.toLowerCase().replaceAll(' ','-')}>{n}</a>)}<Button href="#contact">Book a Demo</Button></div>}</header>}
+
+function App(){return <><Header/><main>
+  <section className="hero" id="top"><div className="hero-lines"/><div className="container hero-grid"><div className="hero-copy"><p className="hero-eyebrow">UK CIAM SPECIALIST</p><h1><span>Customer identity.</span><br/><em>Built to protect.</em></h1><p>Ideneumo builds secure login, sign-up and authentication journeys that protect customer portals without adding friction.</p><div className="actions"><Button>Book a Demo</Button><Button kind="secondary" href="#approach">Explore Our Approach</Button></div><div className="journey-strip" aria-label="Core capabilities"><span><i/>Secure Sign-up</span><span><i/>Trusted Login</span><span><i/>Frictionless Journeys</span></div></div><div className="helmet-stage"><div className="orbit o1"/><div className="orbit o2"/><div className="orbit o3"/><img src="/assets/helmet-v2.png" alt="Front-facing white identity protection helmet with biometric fingerprint vents and login reflections in the visor"/><div className="journey-map" aria-label="Visitor to access granted authentication journey">{['Visitor','Sign Up','Verify','Authenticate','Access Granted'].map((step,index)=><div className="journey-step" key={step}><span>{index+1}</span><small>{step}</small></div>)}</div></div></div></section>
+
+  <section className="metaphor" id="approach"><div className="container metaphor-grid"><div className="mini-helmet"><img src="/assets/helmet.png" alt=""/><span/></div><h2>Engineered for the<br/>moments that matter</h2><p>Every login and sign-up is a high-stakes moment. Our platform combines strong authentication, adaptive controls and real-time risk intelligence to stop attacks without stopping your customers.</p></div></section>
+
+  <section className="capabilities" id="product"><div className="container"><div className="section-heading"><h2>Complete CIAM protection</h2></div><div className="capability-grid">{capabilities.map((c,i)=><article key={c.title}><span className="number">0{i+1}</span><MotifIcon type={c.type}/><h3>{c.title}</h3><p>{c.copy}</p></article>)}</div></div></section>
+
+  <section className="specialist" id="why-ideneumo"><div className="container specialist-grid"><div className="specialist-copy"><p className="section-label">Why Ideneumo</p><h2>A specialist CIAM partner.<br/><em>Not a generalist.</em></h2><p>We focus on customer identity. No distractions. No bolt-ons. Just deep expertise in protecting the journeys your customers use every day.</p><ul>{['100% CIAM focus','UK-based team and support','Enterprise-grade security and compliance','Clear, direct delivery'].map(x=><li key={x}><Check size={17}/>{x}</li>)}</ul></div><div className="helmet-detail"><img src="/assets/helmet.png" alt="Close detail of the Ideneumo shield and biometric vent motif"/><div className="detail-note"><span>Biometric precision</span><strong>Identity at the core</strong></div></div></div></section>
+
+  <section className="system" id="solutions"><div className="container"><div className="system-intro"><h2>Security by design. Inspired by precision.</h2></div><div className="system-rail"><div><div className="line-art shell"><span/></div><h3>Purposeful geometry</h3><p>Every curve serves a purpose. Our platform architecture is built with clarity and intent.</p></div><div><div className="line-art visor"><span/></div><h3>Clear visibility</h3><p>Real-time insight across every journey—so you can see risk and act with confidence.</p></div><div><div className="line-art fingerprint">{[1,2,3,4,5].map(x=><i key={x}/>)}</div><h3>Identity at the core</h3><p>Our fingerprint vent is a reminder: identity is unique, and protection must be built into the core.</p></div><div><div className="stripes"><i/><i/><i/></div><h3>Strong by default</h3><p>Layered security and smart controls—designed to protect without getting in the way.</p></div></div></div></section>
+
+  <section className="closing" id="contact"><div className="container closing-panel"><div><h2>Protect every journey.<br/>Empower every customer.</h2><p>Let’s build login and sign-up experiences your customers can trust.</p></div><Button kind="light">Book a Demo</Button></div></section>
+ </main><footer><div className="container footer-main"><div><Brand/><p>Specialist customer identity protection,<br/>built in the UK.</p></div><div><strong>Explore</strong><a href="#product">Product</a><a href="#solutions">Solutions</a><a href="#why-ideneumo">Why Ideneumo</a></div><div><strong>Resources</strong><a href="#">Insights</a><a href="#">Guides</a><a href="#">Case studies</a></div><div><strong>Company</strong><a href="#contact">Contact</a><a href="#">Privacy</a><a href="#">Terms</a></div></div><div className="container footer-base"><span>© 2026 Ideneumo Ltd.</span><span>Customer identity. Built to protect.</span></div></footer></>}
+
+createRoot(document.getElementById('root')).render(<App/>);
